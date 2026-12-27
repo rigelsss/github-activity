@@ -1,0 +1,24 @@
+{
+  "name": "github-activity",
+  "version": "1.0.0",
+  "description": "Ferramenta de linha de comando que mostra a atividade pública recente de um usuário do GitHub.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rigelsss/github-activity.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/rigelsss/github-activity/issues"
+  },
+  "homepage": "https://github.com/rigelsss/github-activity#readme"
+}
