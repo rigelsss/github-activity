@@ -80,3 +80,16 @@ test("formata o fechamento de uma issue", () => {
     const resultado = formatarEvento(evento);
     assert.equal(resultado, "- Fechou uma issue em nodejs/node");
 })
+
+
+
+test("formata a abertura de um pull request", () => {
+    const evento = {
+        type: "PullRequestEvent",
+        repo: { name: "nodejs/node" },
+        payload: { action: "opened" },
+    };
+    const resultado = formatarEvento(evento);
+    assert.equal(resultado, "- Abriu um pull request em nodejs/node");
+})
+

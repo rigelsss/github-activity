@@ -16,6 +16,10 @@ export function formatarEvento(evento) {
         return `- Abriu uma issue em ${evento.repo.name}`;
     }
 
+    if(evento.type === "PullRequestEvent" && evento.payload.action === "opened") {
+        return `- Abriu um pull request em ${evento.repo.name}`;
+    }
+
     if(evento.type === "IssuesEvent" && evento.payload.action === "closed") {
         return `- Fechou uma issue em ${evento.repo.name}`;
     }
