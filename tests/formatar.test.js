@@ -45,3 +45,13 @@ test("mostra o nome completo da branch com barra", () => {
     const resultado = formatarEvento(evento);
     assert.equal(resultado, "- Enviou commits para rigelsss/github-activity (branch feature/login)");
 });
+
+
+test("usa a frase generica para tipos desconhecidos", () => {
+    const evento = {
+        type: "DeleteEvent",
+        repo: {name: "nodejs/node"},
+    };
+    const resultado = formatarEvento(evento);
+    assert.equal(resultado, "- Outra atividade em nodejs/node (DeleteEvent)");
+});

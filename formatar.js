@@ -10,5 +10,5 @@ export function formatarEvento(evento) {
     if(evento.type === "PushEvent") {
         return `- Enviou commits para ${evento.repo.name} (branch ${evento.payload.ref.replace("refs/heads/", "")})`;
     }
-    return "";
+    return `- Outra atividade em ${evento.repo.name} (${evento.type})`;
 }
