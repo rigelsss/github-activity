@@ -55,3 +55,28 @@ test("usa a frase generica para tipos desconhecidos", () => {
     const resultado = formatarEvento(evento);
     assert.equal(resultado, "- Outra atividade em nodejs/node (DeleteEvent)");
 });
+
+
+
+
+test("formata a abertura de uma issue", () => {
+    const evento = {
+        type: "IssuesEvent",
+        repo: { name: "nodejs/node" },
+        payload: { action: "opened" },
+};
+    const resultado = formatarEvento(evento);
+    assert.equal(resultado, "- Abriu uma issue em nodejs/node");
+});
+
+
+
+test("formata o fechamento de uma issue", () => {
+    const evento = {
+        type: "IssuesEvent",
+        repo: { name: "nodejs/node" },
+        payload: { action: "closed" },
+    };
+    const resultado = formatarEvento(evento);
+    assert.equal(resultado, "- Fechou uma issue em nodejs/node");
+})
