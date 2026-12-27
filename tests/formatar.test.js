@@ -23,3 +23,14 @@ test("formata o evento de fork", () => {
     assert.equal(resultado, "- Fez um fork de nodejs/node");
 
 });
+
+
+test("formata o evento de envio de commits", () => {
+    const evento = {
+        type: "PushEvent",
+        repo: {name: "rigelsss/github-activity"},
+        payload: { ref: "refs/heads/main" },
+    };
+    const resultado = formatarEvento(evento);
+    assert.equal(resultado, "- Enviou commits para rigelsss/github-activity (branch main)");
+});
