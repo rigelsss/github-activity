@@ -93,3 +93,36 @@ test("formata a abertura de um pull request", () => {
     assert.equal(resultado, "- Abriu um pull request em nodejs/node");
 })
 
+
+test("formata a criacao de um repositorio", () => {
+    const evento = {
+        type: "CreateEvent",
+        repo: { name: "nodejs/node" },
+        payload: {ref_type: "repository"}
+    };
+    const resultado = formatarEvento(evento);
+    assert.equal(resultado, "- Criou o repositório nodejs/node");
+})
+
+
+test("formata a criacao de uma branch", () => {
+    const evento = {
+        type: "CreateEvent",
+        repo: { name: "nodejs/node" },
+        payload: {ref_type: "branch", ref: "dev"}
+    };
+    const resultado = formatarEvento(evento);
+    assert.equal(resultado, "- Criou a branch dev em nodejs/node");
+})
+
+
+
+test("formata a criacao de uma tag", () => {
+    const evento = {
+        type: "CreateEvent",
+        repo: { name: "nodejs/node" },
+        payload: { ref_type: "tag", ref: "v1.0" },
+    };
+    const resultado = formatarEvento(evento);
+    assert.equal(resultado, "- Criou a tag v1.0 em nodejs/node");
+});

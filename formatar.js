@@ -20,8 +20,22 @@ export function formatarEvento(evento) {
         return `- Abriu um pull request em ${evento.repo.name}`;
     }
 
+
     if(evento.type === "IssuesEvent" && evento.payload.action === "closed") {
         return `- Fechou uma issue em ${evento.repo.name}`;
     }
+
+    if(evento.type === "CreateEvent" && evento.payload.ref_type === "repository") {
+        return `- Criou o repositório ${evento.repo.name}`;
+    }
+
+    if(evento.type === "CreateEvent" && evento.payload.ref_type === "branch") {
+        return `- Criou a branch ${evento.payload.ref} em ${evento.repo.name}`;
+    }
+
+    if(evento.type === "CreateEvent" && evento.payload.ref_type === "tag") {
+        return `- Criou a tag ${evento.payload.ref} em ${evento.repo.name}`;
+    }
+
     return `- Outra atividade em ${evento.repo.name} (${evento.type})`;
 }
