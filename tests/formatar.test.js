@@ -126,3 +126,14 @@ test("formata a criacao de uma tag", () => {
     const resultado = formatarEvento(evento);
     assert.equal(resultado, "- Criou a tag v1.0 em nodejs/node");
 });
+
+
+test("usa a frase generica para outras acoes de issue", () => {
+    const evento = {
+        type: "IssuesEvent",
+        repo: { name: "nodejs/node" },
+        payload: { action: "labeled" },
+    };
+    const resultado = formatarEvento(evento);
+    assert.equal(resultado, "- Outra atividade em nodejs/node (IssuesEvent)");
+});
