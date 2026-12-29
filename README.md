@@ -2,7 +2,6 @@
 
 Ferramenta de linha de comando que mostra a atividade pública recente de um usuário do GitHub.
 
-> Em desenvolvimento.
 
 Projeto do roadmap.sh: https://roadmap.sh/projects/github-user-activity
 
