@@ -1,4 +1,7 @@
-function main() {
+import { buscarEventos } from './github.js';
+
+
+async function main() {
   const args = process.argv;
   
   if (args.length < 3) {
@@ -7,7 +10,8 @@ function main() {
   }
 
   const username = args[2];
-  console.log(`Usuário: ${username}`);
+  const eventos = await buscarEventos(username);
+  console.log(eventos);
 
 }
 
