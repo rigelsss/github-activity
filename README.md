@@ -10,6 +10,7 @@ Projeto do roadmap.sh: https://roadmap.sh/projects/github-user-activity
 - Busca os eventos públicos mais recentes de um usuário na API do GitHub (até 30)
 - Mostra cada evento como uma frase em português
 - Avisa quando o usuário não existe, quando não há atividade e quando a API falha
+- Mostra a atividade da mais recente para a mais antiga
 
 ## Requisitos
 
@@ -83,7 +84,9 @@ npm test
 | `index.js` | Lê o usuário digitado, chama as outras partes e mostra o resultado |
 | `github.js` | Faz a requisição à API do GitHub |
 | `formatar.js` | Transforma um evento em frase |
+| `ordenar.js` | Ordena os eventos por data |
 | `tests/formatar.test.js` | Testes da formatação |
+| `tests/ordenar.test.js` | Testes da ordenação |
 
 ## Decisões
 

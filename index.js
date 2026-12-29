@@ -1,5 +1,6 @@
 import { buscarEventos } from './github.js';
 import { formatarEvento } from './formatar.js';
+import { ordenarPorData } from './ordenar.js';
 
 async function main() {
     const args = process.argv;
@@ -16,9 +17,11 @@ async function main() {
             console.log(`Nenhuma atividade recente encontrada.`);
             return;
         }
-        for (const evento of eventos) {
+        const eventosOrdenados = ordenarPorData(eventos);
+
+        for (const evento of eventosOrdenados) {
             console.log(formatarEvento(evento));
-  }
+    }
     } catch (error) {
         console.error(error.message);
         process.exit(1);
