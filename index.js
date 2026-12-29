@@ -1,8 +1,8 @@
 import { buscarEventos } from './github.js';
-
+import { formatarEvento } from './formatar.js';
 
 async function main() {
-  const args = process.argv;
+const args = process.argv;
   
   if (args.length < 3) {
     console.error("uso: node index.js <usuário>");
@@ -11,8 +11,11 @@ async function main() {
 
   const username = args[2];
   const eventos = await buscarEventos(username);
-  console.log(eventos);
 
+  for (const evento of eventos) {
+    console.log(formatarEvento(evento));
+  }
+  
 }
 
 
